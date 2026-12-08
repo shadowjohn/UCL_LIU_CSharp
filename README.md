@@ -1,6 +1,6 @@
 # UCL_LIU_CSharp
 
-C# / WinForms 版肥米輸入法，目前版本 v0.20。這個分支的目標是保留 2019 年 C# 版輕量、低依賴、好攜帶的優點，同時逐步追上 Python 版 UCL_LIU 後來累積的穩定性與工具鏈。
+C# / WinForms 版肥米輸入法，目前原始碼版本為 v0.21。這個分支的目標是保留 2019 年 C# 版輕量、低依賴、好攜帶的優點，同時逐步追上 Python 版 UCL_LIU 後來累積的穩定性與工具鏈。
 
 目前 C# 版已進入可日用測試的現代化復刻狀態：已補上多來源字碼表自動轉換、自定詞庫、Unicode SendInput 出字、非阻塞剪貼簿 fallback、打字音效、同音/注音查詢、固定候選字、Win11/Chrome/PTT/Notepad 相容規則、TSF Bridge 外掛 fallback、管理員重啟導引與核心測試。v0.18 將送字移到獨立 STA 訊息迴圈；v0.19 補上短版 chrome 拖移與單一注音符號第 0 候選；v0.20 補齊日文假名相容、tray 選單關閉、Ctrl＋Space、英／全出字及短版簡繁切換修正。它仍不是 Python 版 v1.67 的完整替代品；OpenCC/特殊字修正、更多長尾 App 相容規則與 TSF 實機調校仍在後續項目。
 
@@ -11,7 +11,7 @@ C# / WinForms 版肥米輸入法，目前版本 v0.20。這個分支的目標是
 | 版本 | 實用成熟度 | 工程可維護性 | 日用信心 | 定位 |
 | --- | ---: | ---: | ---: | --- |
 | Python 版 v1.67 | 8.5 / 10 | 6.5 / 10 | 8.5 / 10 | 功能最完整的正史版，多年實戰相容性最足 |
-| C# 版 v0.20 | 8.7 / 10 | 8.8 / 10 | 8.6 / 10 | 保留非阻塞出字與短版拖移；補齊日文、英全、Ctrl＋Space、tray 選單及短版簡繁切換相容性 |
+| C# 版 v0.21 | 8.7 / 10 | 8.8 / 10 | 8.6 / 10 | 保留非阻塞出字與短版拖移；補齊日文、英全、Ctrl＋Space、tray 選單及短版簡繁切換相容性 |
 
 ## 目前狀態
 
@@ -32,7 +32,7 @@ C# / WinForms 版肥米輸入法，目前版本 v0.20。這個分支的目標是
 
 ## 低依賴狀態
 
-C# 版 v0.20 目前已整理成「無外部 NuGet、無 DLL 合併」的乾淨 WinForms 專案。主程式只使用 .NET Framework 4.5.2 內建 reference，固定候選字也只讀本機 `candidate.txt`，功能邏輯盡量收在專案原始碼裡，方便直接用 Visual Studio 或 MSBuild 重建。TSF Bridge 的 C++ 原始碼也已納入 `tsf_bridge\UclTsfBridge`，可由本 repo 自行重建。
+C# 版目前已整理成「無外部 NuGet、無 DLL 合併」的乾淨 WinForms 專案。主程式只使用 .NET Framework 4.5.2 內建 reference，固定候選字也只讀本機 `candidate.txt`，功能邏輯盡量收在專案原始碼裡，方便直接用 Visual Studio 或 MSBuild 重建。TSF Bridge 的 C++ 原始碼也已納入 `tsf_bridge\UclTsfBridge`，可由本 repo 自行重建。
 
 TSF Bridge 是例外：它是可選外掛，不合併進主程式、不列入預設出字流程；只有手動切到 `TSF出字模式` 時才會透過 named pipe 呼叫 `tsf_bridge\UclTsfBridge.dll`。
 
@@ -54,6 +54,10 @@ TSF Bridge 是例外：它是可選外掛，不合併進主程式、不列入預
 - `System.Drawing`
 - `System.Web.Extensions`
 - `System.Windows.Forms`
+
+## v0.21 重點
+
+- 修正肥／全模式的 `Shift+/`，現在會輸出全形問號 `？`。
 
 ## v0.20 重點
 
@@ -97,7 +101,7 @@ TSF Bridge 是例外：它是可選外掛，不合併進主程式、不列入預
 
 因字碼表版權問題，本專案不提供上述字碼表。若使用 `liu.cin`、`liu-uni.tab` 或外部文字碼表，C# 版啟動時會自動產生 `liu.json`。
 
-發行檔位置：
+GitHub 目前提供 v0.20 發行檔。v0.21 可從原始碼編譯，請見[開發與驗證](#開發與驗證)。
 
 | 檔案 | 說明 |
 | --- | --- |
@@ -164,7 +168,7 @@ v0.20 推薦下載包已內含 `pinyi.txt` 與 `candidate.txt`；若只下載單
 
 送字後每頁最多顯示 5 筆固定候選，可用 `Shift+1`～`Shift+5` 選字；有下一頁時 `Shift+Space` 先翻頁，否則維持半形／全形切換。Esc、Enter、新字根、切換英／肥模式與句尾會結束目前候選上下文。
 
-v0.20 仍只使用 `candidate.txt` 的固定順序，不讀寫個人記憶，也不自動下載。候選最多 3 個 Unicode scalar，與目前上下文直接重複的候選會略過。`candidate.txt` 由 libchewing-data 的 `dict/chewing/tsi.csv` 轉換，採 LGPL-2.1-or-later；來源、SHA-256、轉換方式與再散布條件見 [第三方候選資料聲明](THIRD_PARTY_CANDIDATE_DATA.md)，授權全文見 [LGPL-2.1-or-later](LICENSES/LGPL-2.1-or-later.txt)。
+固定候選字只使用 `candidate.txt` 的固定順序，不讀寫個人記憶，也不自動下載。候選最多 3 個 Unicode scalar，與目前上下文直接重複的候選會略過。`candidate.txt` 由 libchewing-data 的 `dict/chewing/tsi.csv` 轉換，採 LGPL-2.1-or-later；來源、SHA-256、轉換方式與再散布條件見 [第三方候選資料聲明](THIRD_PARTY_CANDIDATE_DATA.md)，授權全文見 [LGPL-2.1-or-later](LICENSES/LGPL-2.1-or-later.txt)。
 
 ## 打字音效
 
@@ -355,7 +359,7 @@ build_tsf.bat
 發行打包：
 
 ```powershell
-& .\tools\package-release.ps1 -Version v0.20 -Configuration Release -OutputDirectory .\artifacts
+& .\tools\package-release.ps1 -Version v0.21 -Configuration Release -OutputDirectory .\artifacts
 ```
 
 官方打包預設不包含 `wavs`。若是私用或已確認音效可再散布，可加上 `-IncludeWavs` 封入本機 `wavs` 目錄。
@@ -363,11 +367,11 @@ build_tsf.bat
 GitHub Actions 會在 `master` push / PR 時自動跑核心測試與 Release build，並上傳 artifact。推送 `v*` tag 時會自動建立或更新 GitHub Release：
 
 ```powershell
-git tag v0.20
-git push origin v0.20
+git tag v0.21
+git push origin v0.21
 ```
 
-自動 Release 會上傳兩個檔案：`uclliu-v0.20.zip` 是推薦下載包，含 TSF Bridge、同音/注音資料、固定候選資料與 LGPL 授權聲明；`uclliu.exe` 是單檔版，不含 TSF Bridge、同音/注音資料、固定候選資料與音效素材。
+以 v0.21 為例，自動 Release 會上傳完整下載包 `uclliu-v0.21.zip` 和單檔 `uclliu.exe`。ZIP 內含 TSF Bridge、同音／注音資料、固定候選資料與 LGPL 授權聲明。
 
 ## 專案檔案
 

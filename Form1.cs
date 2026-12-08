@@ -586,6 +586,9 @@ namespace uclliu
                                 case 189: // _
                                     kac = 95;
                                     break;
+                                case 191: // ?
+                                    kac = '?';
+                                    break;
                                 case 192: // ~
                                     kac = 126;
                                     break;
