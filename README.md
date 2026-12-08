@@ -101,12 +101,12 @@ TSF Bridge 是例外：它是可選外掛，不合併進主程式、不列入預
 
 因字碼表版權問題，本專案不提供上述字碼表。若使用 `liu.cin`、`liu-uni.tab` 或外部文字碼表，C# 版啟動時會自動產生 `liu.json`。
 
-GitHub 目前提供 v0.20 發行檔。v0.21 可從原始碼編譯，請見[開發與驗證](#開發與驗證)。
+GitHub 提供 v0.21 發行檔。也可從原始碼編譯，請見[開發與驗證](#開發與驗證)。
 
 | 檔案 | 說明 |
 | --- | --- |
-| [uclliu-v0.20.zip](https://github.com/shadowjohn/UCL_LIU_CSharp/releases/download/v0.20/uclliu-v0.20.zip) | v0.20 推薦下載包，含 `uclliu.exe`、`pinyi.txt`、`candidate.txt`、候選資料授權聲明、`tsf_bridge`、README 與 LICENSE |
-| [uclliu.exe](https://github.com/shadowjohn/UCL_LIU_CSharp/releases/download/v0.20/uclliu.exe) | v0.20 單檔版，不含 TSF Bridge、同音/注音資料、固定候選資料與音效素材 |
+| [uclliu-v0.21.zip](https://github.com/shadowjohn/UCL_LIU_CSharp/releases/download/v0.21/uclliu-v0.21.zip) | v0.21 推薦下載包，含 `uclliu.exe`、`pinyi.txt`、`candidate.txt`、候選資料授權聲明、`tsf_bridge`、README 與 LICENSE |
+| [uclliu.exe](https://github.com/shadowjohn/UCL_LIU_CSharp/releases/download/v0.21/uclliu.exe) | v0.21 單檔版，不含 TSF Bridge、同音/注音資料、固定候選資料與音效素材 |
 | [RELEASE/0.12/uclliu.zip](RELEASE/0.12/uclliu.zip) | v0.12 推薦下載包，含 `uclliu.exe`、`tsf_bridge` 外掛、註冊/解除註冊腳本 |
 | [RELEASE/0.12/uclliu.exe](RELEASE/0.12/uclliu.exe) | v0.12 單檔版，不含 TSF Bridge；只適合不需要 TSF 的使用者 |
 | [RELEASE/0.11/uclliu.exe](RELEASE/0.11/uclliu.exe) | v0.11 開發分支打包版 |
@@ -123,7 +123,7 @@ v0.17 發行日期：2026-07-21，新增固定候選字、將 `,,,lock` / `,,,un
 
 v0.11 病毒碼掃描紀錄：[submission 2a365b04-dea0-496f-937f-9051b163a968](https://www.microsoft.com/en-us/wdsi/submission/2a365b04-dea0-496f-937f-9051b163a968)。
 
-v0.20 推薦下載包 `uclliu-v0.20.zip` 內含：
+v0.21 推薦下載包 `uclliu-v0.21.zip` 內含：
 
 | 檔案 / 目錄 | 用途 |
 | --- | --- |
@@ -160,7 +160,7 @@ v0.20 推薦下載包 `uclliu-v0.20.zip` 內含：
 
 `pinyi.txt` 放在 `uclliu.exe` 同一目錄後會啟用同音字與注音功能。`'ucl` 可用最後一個已出字的字查同音候選；`';zo6` 可用注音鍵盤碼查 `ㄈㄟˊ`，候選會包含「肥」；`';a` 後按空白可查 `ㄇ` 這類單獨注音符號候選。單一合法注音符號會固定補為第 0 候選，例如 `';l` 的 `0ㄠ`，不需依賴 `pinyi.txt` 中是否剛好有該符號。注音模式會依聲母、介音、韻母分層防呆，同層重打時會置換既有符號，介音晚補時會插到韻母前，避免 `ㄅㄆㄇ...` 一直追加。注音候選顯示後，可按數字鍵選字，按空白送出第一候選；候選有下一頁時，`Shift+Space` 會先換頁。右下角選單開啟「顯示提示注音」後，出字後會顯示 `音:ㄈㄟˊ` 類提示。
 
-v0.20 推薦下載包已內含 `pinyi.txt` 與 `candidate.txt`；若只下載單檔 `uclliu.exe`，需要自行補上 `pinyi.txt` 才會有同音字與注音查詢，補上 `candidate.txt` 才會有固定候選字。
+v0.21 推薦下載包已內含 `pinyi.txt` 與 `candidate.txt`；若只下載單檔 `uclliu.exe`，需要自行補上 `pinyi.txt` 才會有同音字與注音查詢，補上 `candidate.txt` 才會有固定候選字。
 
 ## 固定候選字
 
@@ -191,7 +191,7 @@ C# 版目前右下角選單提供四種出字模式：
 
 ### TSF Bridge 管理
 
-TSF Bridge 不會自動啟用，也不會自動註冊。要使用 TSF，請下載 `uclliu-v0.20.zip` 並完整解壓縮，讓 `tsf_bridge` 目錄與 `uclliu.exe` 放在同一層。只下載單檔 `uclliu.exe` 時不會包含 TSF Bridge。
+TSF Bridge 不會自動啟用，也不會自動註冊。要使用 TSF，請下載 `uclliu-v0.21.zip` 並完整解壓縮，讓 `tsf_bridge` 目錄與 `uclliu.exe` 放在同一層。只下載單檔 `uclliu.exe` 時不會包含 TSF Bridge。
 
 右下角選單提供「TSF Bridge 管理」：
 
@@ -204,7 +204,7 @@ TSF Bridge 不會自動啟用，也不會自動註冊。要使用 TSF，請下�
 
 建議啟用流程：
 
-1. 下載並解壓縮 [uclliu-v0.20.zip](https://github.com/shadowjohn/UCL_LIU_CSharp/releases/download/v0.20/uclliu-v0.20.zip)。
+1. 下載並解壓縮 [uclliu-v0.21.zip](https://github.com/shadowjohn/UCL_LIU_CSharp/releases/download/v0.21/uclliu-v0.21.zip)。
 2. 執行 `uclliu.exe`。
 3. 若右下角肥米選單出現「★以系統管理員身分重新啟動肥米」，先點選並允許 UAC。
 4. 從右下角肥米選單進入 `4.TSF Bridge 管理`。
